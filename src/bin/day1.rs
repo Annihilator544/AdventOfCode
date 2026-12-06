@@ -17,9 +17,15 @@ fn main() {
 
     let mut count_vec: Vec<(&i32, &i32)> = map.iter().collect();
     count_vec.sort_by(|a, b| b.1.cmp(a.1));
-    let mut sol: i32 =1;
+    let mut maxsol: i32 =1;
     for x in 0..3 {
-        sol *= count_vec[x].0;
+        maxsol *= count_vec[x].0;
     }
-    println!("{}", sol);
+    println!("Max frequency multiplication{}", maxsol);
+    count_vec.reverse();
+    let mut minsol: i32 =1;
+    for x in 0..3 {
+        minsol *= count_vec[x].0;
+    }
+    println!("Max frequency multiplication{}", minsol);
 }
