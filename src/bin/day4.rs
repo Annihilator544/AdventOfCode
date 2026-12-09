@@ -25,11 +25,11 @@ fn main() {
                         if k == chararray.len() {
                             break;
                         }
-                        if comparator[k - j] == '?'{
+                        if comparator[k - j] == '?' {
                             comparator[k - j] = chararray[k];
                             continue;
                         }
-                        if chararray[k] == '?'{
+                        if chararray[k] == '?' {
                             continue;
                         }
                         if comparator[k - j] != chararray[k] {
@@ -51,10 +51,14 @@ fn main() {
             }
         }
     }
-    
+
     println!("Min printer cost: {}", printercost);
     let mut printercost: i32 = 0;
-    let chararray: Vec<char> = contents.lines().map(|x| x.trim().chars().collect::<Vec<char>>()).flatten().collect();
+    let chararray: Vec<char> = contents
+        .lines()
+        .map(|x| x.trim().chars().collect::<Vec<char>>())
+        .flatten()
+        .collect();
     for i in 1..=chararray.len() {
         let mut verified: bool = false;
         let mut comparator: Vec<char> = Vec::new();
@@ -69,11 +73,11 @@ fn main() {
                     if k == chararray.len() {
                         break;
                     }
-                    if comparator[k - j] == '?'{
+                    if comparator[k - j] == '?' {
                         comparator[k - j] = chararray[k];
                         continue;
                     }
-                    if chararray[k] == '?'{
+                    if chararray[k] == '?' {
                         continue;
                     }
                     if comparator[k - j] != chararray[k] {
@@ -94,6 +98,6 @@ fn main() {
             break;
         }
     }
-    
+
     println!("Min printer cost: {}", printercost);
 }
