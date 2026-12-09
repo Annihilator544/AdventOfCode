@@ -53,4 +53,47 @@ fn main() {
     }
     
     println!("Min printer cost: {}", printercost);
+    let mut printercost: i32 = 0;
+    let chararray: Vec<char> = contents.lines().map(|x| x.trim().chars().collect::<Vec<char>>()).flatten().collect();
+    for i in 1..=chararray.len() {
+        let mut verified: bool = false;
+        let mut comparator: Vec<char> = Vec::new();
+        for j in (0..chararray.len()).step_by(i) {
+            let mut breakflag: bool = false;
+            if comparator.is_empty() {
+                for k in j..i + j {
+                    comparator.push(chararray[k]);
+                }
+            } else {
+                for k in j..i + j {
+                    if k == chararray.len() {
+                        break;
+                    }
+                    if comparator[k - j] == '?'{
+                        comparator[k - j] = chararray[k];
+                        continue;
+                    }
+                    if chararray[k] == '?'{
+                        continue;
+                    }
+                    if comparator[k - j] != chararray[k] {
+                        breakflag = true;
+                        break;
+                    }
+                }
+            }
+            if breakflag {
+                verified = false;
+                break;
+            } else {
+                verified = true;
+            }
+        }
+        if verified {
+            printercost += i as i32;
+            break;
+        }
+    }
+    
+    println!("Min printer cost: {}", printercost);
 }
