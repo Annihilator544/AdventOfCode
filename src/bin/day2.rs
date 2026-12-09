@@ -5,13 +5,12 @@ fn main() {
     let file_path = concat!(env!("CARGO_MANIFEST_DIR"), "/inputs/day2.txt");
     println!("In file {file_path}");
 
-    let contents = fs::read_to_string(file_path)
-        .expect("Should have been able to read the file");
+    let contents = fs::read_to_string(file_path).expect("Should have been able to read the file");
 
     // let contents = "roygbvroygbvroygbv";
 
     let mut charmap: HashMap<char, i32> = HashMap::new();
-    let mut charfrequency: HashMap<char,i32> = HashMap::new();
+    let mut charfrequency: HashMap<char, i32> = HashMap::new();
     charmap.insert('r', 0);
     charmap.insert('o', 1);
     charmap.insert('y', 2);
@@ -33,7 +32,8 @@ fn main() {
     let mut sum = 0;
 
     for char in contents.chars() {
-        sum += grid[*charmap.get(&previous).unwrap() as usize][*charmap.get(&char).unwrap() as usize];
+        sum +=
+            grid[*charmap.get(&previous).unwrap() as usize][*charmap.get(&char).unwrap() as usize];
         let count = charfrequency.entry(char).or_insert(0);
         *count += 1;
         previous = char;

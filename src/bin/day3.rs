@@ -39,7 +39,8 @@ fn main() {
 
     let mut rotatedcount = 0;
     let n = forest.len() as i32;
-    let inbounds = |r: i32, c: i32| r >= 0 && c >= 0 && r < n && c < forest[r as usize].len() as i32;
+    let inbounds =
+        |r: i32, c: i32| r >= 0 && c >= 0 && r < n && c < forest[r as usize].len() as i32;
 
     for a in 0..foresttrees.len() {
         for b in a + 1..foresttrees.len() {
