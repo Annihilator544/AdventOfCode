@@ -12,10 +12,11 @@ fn main() {
     let file_path = concat!(env!("CARGO_MANIFEST_DIR"), "/inputs/day5.txt");
     println!("In file {file_path}");
 
-    let mut contents = fs::read_to_string(file_path).expect("Should have been able to read the file");
+    let mut contents =
+        fs::read_to_string(file_path).expect("Should have been able to read the file");
 
     let commandmap: HashMap<String, Vec<i32>> = simplifyregex(&mut contents);
-    
+
     let mut sumset: HashSet<i32> = HashSet::new();
     sumset.insert(0);
 
@@ -81,27 +82,27 @@ fn main() {
                             start = temp;
                         }
                     }
-                    _ => println!("unknown command"), 
+                    _ => println!("unknown command"),
                 }
-                if !sumset.contains(&start){
+                if !sumset.contains(&start) {
                     newlist.push(start);
                     sumset.insert(start);
                 }
             }
-        } 
+        }
         frontier = newlist;
-    } 
-    
+    }
+
     let mut uniquesum: i128 = 0;
-    for sum in sumset{
+    for sum in sumset {
         uniquesum += sum as i128;
     }
     println!("sum: {} ", uniquesum);
     let elapsed = start.elapsed();
-    println!("took {:?}", elapsed);   
+    println!("took {:?}", elapsed);
 }
 
-fn simplifyregex(contents:&mut String) -> HashMap<String, Vec<i32>> {
+fn simplifyregex(contents: &mut String) -> HashMap<String, Vec<i32>> {
     let re = Regex::new(r"[\[\]]").unwrap();
 
     let patterns = [
@@ -139,8 +140,15 @@ fn simplifyregex(contents:&mut String) -> HashMap<String, Vec<i32>> {
                 commandmap.insert(token.to_string(), vec![2, caps[1].parse::<i32>().unwrap()]);
             }
             Some(3) => {
-                let caps = regexes[3].captures(&token).unwrap();                
-                commandmap.insert(token.to_string(), vec![3, caps[1].parse::<i32>().unwrap(), caps[2].parse::<i32>().unwrap()]);
+                let caps = regexes[3].captures(&token).unwrap();
+                commandmap.insert(
+                    token.to_string(),
+                    vec![
+                        3,
+                        caps[1].parse::<i32>().unwrap(),
+                        caps[2].parse::<i32>().unwrap(),
+                    ],
+                );
             }
             Some(4) => {
                 commandmap.insert(token.to_string(), vec![4, 0]);
